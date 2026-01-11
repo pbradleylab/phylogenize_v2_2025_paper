@@ -9,7 +9,7 @@ raw <- bind_rows(
   read.table("kraken2_midas1_summary_mouse.tsv", header=TRUE, sep="\t") %>%
     mutate(dataset = "Mouse Microbiome"),
   read.table("kraken2_midas1_summary_ocean.tsv", header=TRUE, sep="\t") %>%
-    mutate(dataset = "Polar Ocean")
+    mutate(dataset = "Tara Ocean")
 )
 
 # Generate confidence intervals for the kraken2 and midas1 mapped reads. 
