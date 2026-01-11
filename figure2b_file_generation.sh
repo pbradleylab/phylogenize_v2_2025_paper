@@ -44,12 +44,13 @@ summarize_kraken () {
     for f in "${indir}"/*.kreport; do
         sample=$(basename "${f}" .kreport)
         unmapped=$(awk '$4=="U" {print $2}' "${f}")
+        species=$(awk '$4=="S" || $4=="R7" {sum+=$3} END {print sum+0}' "${f}")
         mapped=$(awk '$4!="U" && $4!="R" {sum+=$3} END {print sum+0}' "${f}")
         total=$(( unmapped + mapped ))
-        pct=$(awk -v m="${mapped}" -v t="${total}" \
+        pct=$(awk -v m="${species}" -v t="${total}" \
             'BEGIN { if (t>0) printf "%.2f", (m/t)*100; else print "NA" }')
         printf "%s\t%d\t%d\t%d\t%s\n" \
-            "${sample}" "${total}" "${unmapped}" "${mapped}" "${pct}" \
+            "${sample}" "${total}" "${unmapped}" "${species}" "${pct}" \
             >> "${outfile}"
     done
 }
