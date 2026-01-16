@@ -10,11 +10,16 @@ library(data.table)
 
 
 read_in_files <- function(lst) {
-  data.table::fread(
+  lapply(
     lst,
-    header = FALSE,
-    sep = ",",
-    blank.lines.skip = TRUE
+    function(f) {
+      data.table::fread(
+        cmd = paste("grep -v '^='", shQuote(f)),
+        header = FALSE,
+        sep = ",",
+        blank.lines.skip = TRUE
+      )
+    }
   )
 }
 read_in_tax <- function(lst) {
@@ -314,8 +319,8 @@ names(merged_list) <- names(map_list)
 rm(map); rm(name); rm(tax); rm(map_list)
 
 smp_list <-read_in_files(smp)
-names(smp_list) <- tools::file_path_sans_ext(smp)
-smp_list <- lapply(smp_list, function(f) f[f$V1 != 1, !(names(f) %in% c("V3", "V7"))])
+names(smp_list) <- basename(tools::file_path_sans_ext(smp))
+smp_list <- lapply(smp_list, function(f) f[V1 != 1, .SD, .SDcols = !names(f) %in% c("V3", "V7")])
 
 smp_list <- fix_smp_list(smp_list)
 smp_list <- merge_smp_map(smp_list, merged_list)
@@ -390,5 +395,5 @@ thresholds_long <- thresholds %>%
 
 p1 <- plot_threshold_dist(all, thresholds_long)
 
-saveRDS(p1, "thresholds_figure_1.rds")
+saveRDS(p1, "thresholds_figure.rds")
 write_csv(thresholds, "thresholds.csv")
