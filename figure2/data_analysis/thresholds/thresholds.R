@@ -10,17 +10,12 @@ library(data.table)
 
 
 read_in_files <- function(lst) {
-  out <- lapply(lst, function(f)
-    read.table(
-      f,
-      header=FALSE,
-      sep=",",
-      comment.char="=",
-      blank.lines.skip=TRUE,
-      stringsAsFactors=FALSE
-    )
+  data.table::fread(
+    lst,
+    header = FALSE,
+    sep = ",",
+    blank.lines.skip = TRUE
   )
-  return(out)
 }
 read_in_tax <- function(lst) {
   out <- lapply(lst, function(f)
