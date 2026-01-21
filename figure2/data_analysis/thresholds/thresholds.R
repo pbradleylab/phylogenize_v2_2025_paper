@@ -10,17 +10,17 @@ library(data.table)
 
 
 read_in_files <- function(lst) {
-  lapply(
-    lst,
-    function(f) {
-      data.table::fread(
-        cmd = paste("grep -v '^='", shQuote(f)),
-        header = FALSE,
-        sep = ",",
-        blank.lines.skip = TRUE
-      )
-    }
+  out <- lapply(lst, function(f)
+    read.table(
+      f,
+      header=FALSE,
+      sep=",",
+      comment.char="=",
+      blank.lines.skip=TRUE,
+      stringsAsFactors=FALSE
+    )
   )
+  return(out)
 }
 read_in_tax <- function(lst) {
   out <- lapply(lst, function(f)
@@ -97,6 +97,7 @@ add_taxonomic_info <- function(df1, df2, tax_list){
   return(smp_cmp)
 }
 check_taxon_level_match <- function(lst){
+  print(lst)
   all <- lapply(lst, function(df) {
     df %>%
       mutate(
@@ -319,8 +320,8 @@ names(merged_list) <- names(map_list)
 rm(map); rm(name); rm(tax); rm(map_list)
 
 smp_list <-read_in_files(smp)
-names(smp_list) <- basename(tools::file_path_sans_ext(smp))
-smp_list <- lapply(smp_list, function(f) f[V1 != 1, .SD, .SDcols = !names(f) %in% c("V3", "V7")])
+names(smp_list) <- tools::file_path_sans_ext(smp)
+smp_list <- lapply(smp_list, function(f) f[f$V1 != 1, !(names(f) %in% c("V3", "V7"))])
 
 smp_list <- fix_smp_list(smp_list)
 smp_list <- merge_smp_map(smp_list, merged_list)
@@ -395,5 +396,5 @@ thresholds_long <- thresholds %>%
 
 p1 <- plot_threshold_dist(all, thresholds_long)
 
-saveRDS(p1, "thresholds_figure.rds")
-write_csv(thresholds, "thresholds.csv")
+saveRDS(p1, "thresholds_figure_marine.rds")
+write_csv(thresholds, "thresholds_marine.csv")
