@@ -8,14 +8,14 @@ library(dplyr)
 library(tidyverse)
 library(patchwork)
 #======================function to process repermulize() extracted output, and make heatmap:
-tree_heatmap_plot <- function(extract_out, fam_abd, fam, model) {
-  
-  extract_out$padj <- p.adjust(extract_out$p.value, method = "BH")
-  extract_out=extract_out[extract_out$padj < 0.05, ]
+tree_heatmap_plot <- function(perml_output, fam_abd, fam, model) {
+  perml_output=as.data.frame(t(perml_output))
+  perml_output$padj <- p.adjust(perml_output$p.value, method = "BH")
+  perml_output=perml_output[perml_output$padj < 0.05, ]
   
   # split coeff into + and -
-  extract_out_pos=extract_out[extract_out$Estimate > 0, ]
-  extract_out_neg=extract_out[extract_out$Estimate < 0, ]
+  perml_output_pos=perml_output[perml_output$Estimate > 0, ]
+  perml_output_neg=perml_output[perml_output$Estimate < 0, ]
   
   # phenotype table
   phenotype_res <- fam_abd$list_pheno$phenotype_results$phenotype %>% 
@@ -34,10 +34,10 @@ tree_heatmap_plot <- function(extract_out, fam_abd, fam, model) {
   
   # gene matrix → long df
   gene_binary <- fam_abd$list_pheno$pz.db$gene.presence[[fam]]
-  gene_binary_pos <- gene_binary[rownames(gene_binary) %in% rownames(extract_out_pos),
+  gene_binary_pos <- gene_binary[rownames(gene_binary) %in% rownames(perml_output_pos),
                                  colnames(gene_binary) %in% phenotype_res$Species_MGYG]
   
-  gene_binary_neg <- gene_binary[rownames(gene_binary) %in% rownames(extract_out_neg),
+  gene_binary_neg <- gene_binary[rownames(gene_binary) %in% rownames(perml_output_neg),
                                  colnames(gene_binary) %in% phenotype_res$Species_MGYG]
   
   gene_binary_df_pos=gene_binary_pos |>
