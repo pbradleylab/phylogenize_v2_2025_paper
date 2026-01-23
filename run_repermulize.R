@@ -1,5 +1,4 @@
 #library and import:
-
 devtools::load_all("/Users/tran.986/Desktop/phylogenize/package/repermulize")
 library(ape)
 library(phylolm)
@@ -9,8 +8,7 @@ if_fam_abd=readRDS("~/Desktop/phyloz_debug/if_2026_fam_abd.rds")
 cirr_fam_abd=readRDS("~/Desktop/phyloz_debug/cirr_fam_2026.rds")
 
 source("~/Desktop/phyloz_debug/Fig1_finished/fig_1a.R")
-source("~/Desktop/phyloz_debug/heatmap.R")
-#source("~/Desktop/phylogenize/package/repermulize/R/repermulize.R")
+source("~/Desktop/phyloz_debug/functions.R")
 
 #prep for input:
 #--------------------------MICE IF DATASET:
@@ -39,32 +37,32 @@ pheno_cirr=setNames(pheno_cirr$phenotype_res_value, pheno_cirr$Species_MGYG)
 
 #run updated repermulize_wrapper (2026):--------------------DO NOT RE RUN THIS PART
 #--------------------------MICE IF DATASET:
-#perml_rlm=repermulize_wrapper(real_pheno = pheno,
-#                    real_tree = perml_in$tree,
-#                    real_genes = perml_in$bin,
- #                   regression_method = "rlm")
+perml_rlm=repermulize_wrapper(real_pheno = pheno,
+                    real_tree = perml_in$tree,
+                    real_genes = perml_in$bin,
+                    regression_method = "rlm")
 
-#perml_lm=repermulize_wrapper(real_pheno = pheno,
-#                             real_tree = perml_in$tree,
-#                             real_genes = perml_in$bin,
-#                             regression_method = "lm")
+perml_lm=repermulize_wrapper(real_pheno = pheno,
+                             real_tree = perml_in$tree,
+                             real_genes = perml_in$bin,
+                             regression_method = "lm")
 
 #--------------------------MARINE TARA DATASET:
-#perml_lm_tara=repermulize_wrapper(real_pheno = pheno_tara,
-#                             real_tree = perml_in_tara$tree,
-#                             real_genes = perml_in_tara$bin,
-#                             regression_method = "lm")
+perml_lm_tara=repermulize_wrapper(real_pheno = pheno_tara,
+                             real_tree = perml_in_tara$tree,
+                             real_genes = perml_in_tara$bin,
+                             regression_method = "lm")
 
-#perml_rlm_tara=repermulize_wrapper(real_pheno = pheno_tara,
-#                                 real_tree = perml_in_tara$tree,
-#                                  real_genes = perml_in_tara$bin,
-#                                  regression_method = "rlm")
+perml_rlm_tara=repermulize_wrapper(real_pheno = pheno_tara,
+                                 real_tree = perml_in_tara$tree,
+                                 real_genes = perml_in_tara$bin,
+                                 regression_method = "rlm")
 
 #--------------------------CIRRHOSIS DATASET:
-#perml_lm_cirr=repermulize_wrapper(real_pheno = pheno_cirr,
-#                            real_tree = perml_in_cirr$tree,
-#                            real_genes = perml_in_cirr$bin,
-#                            regression_method = "lm")
+perml_lm_cirr=repermulize_wrapper(real_pheno = pheno_cirr,
+                            real_tree = perml_in_cirr$tree,
+                            real_genes = perml_in_cirr$bin,
+                            regression_method = "lm")
 
 perml_rlm_cirr=repermulize_wrapper(real_pheno = pheno_cirr,
                                   real_tree = perml_in_cirr$tree,
