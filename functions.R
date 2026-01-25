@@ -252,3 +252,46 @@ double_run_save_func=function(annotate_out, sign, fam, fam_abd, model, dataset) 
     ggsave(filename = file.path(out_dir, paste0(names(dr)[i], ".svg")), plot = dr[[i]], device = "svg", width = 8, height = 8, units = "in")
   }
 }
+#=======================================Function to calculate actual runtime of ROBRT (instead first 2k)
+real_rt_robrt=function(n_gene_robrt) {
+  (n_gene_robrt / 2000) * (nrow(tara_fam_abd$list_pheno$pz.db$gene.presence$Flavobacteriaceae))
+}
+#=======================================Function to make a fig comparing runtime:
+ext_rt_df_func=function(model_rt_ls,          #list of all runtime.csv into factor
+                        models,              #name of the models used
+                        method_color,        #variable with method color
+                        plot_type = "point") { 
+  #extract model_rt_ls:
+  combined_rt=lapply(model_rt_ls, function(x)
+    data.frame(x[, c("elapsed")]))
+  
+  #combine rt_ls into 1 df:
+  combined_rt<-bind_rows(combined_rt)
+  combined_rt$method<- models
+  
+  combined_rt=combined_rt %>% 
+    mutate(fixed_elapsed=ifelse(
+      method == "ROBRT_MM" | method == "ROBRT_M",
+      real_rt_robrt(elapsed), elapsed))
+  
+  #make a comparing plot:
+  if (plot_type == "point") {
+    rt_plot=ggplot(combined_rt, aes(x = method, y = fixed_elapsed)) +
+      geom_point() +
+      theme_minimal()
+  } else {
+    rt_plot=ggplot(combined_rt, aes(x = method, y = log(fixed_elapsed), fill = method)) +
+      geom_col(width = 0.9) +
+      scale_fill_manual(
+        values = method_cols,
+        name = "Tools") +
+      labs(
+        x = "Tools",
+        y = "log(Runtime) (seconds)") +
+      theme_minimal() + theme(axis.text.x = element_text(angle = 90, hjust = 1))
+  }
+  return(rt_plot)
+  
+}
+
+
