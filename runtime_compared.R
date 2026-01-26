@@ -10,17 +10,16 @@ phylolm_me_rt=read_csv("~/Desktop/phyloz_debug/runtime/0126/runtime_Flavobacteri
 phylolm_rt=read_csv("~/Desktop/phyloz_debug/runtime/0126/runtime_Flavobacteriaceae_phylolm.csv")
 permul_lm_rt=read_csv("~/Desktop/phyloz_debug/runtime/0126/runtime_Flavobacteriaceae_repermulize_lm.csv")
 permul_rlm_rt=read_csv("~/Desktop/phyloz_debug/runtime/0126/runtime_Flavobacteriaceae_repermulize_rlm.csv")
-#permul_lm_noES_rt=read_csv("~/Desktop/phyloz_debug/runtime/0126/")
-#permul_rlm_noES_rt=read_csv("~/Desktop/phyloz_debug/runtime/0126/")
+permul_lm_noES_rt=read_csv("~/Desktop/phyloz_debug/runtime/0126/runtime_Flavobacteriaceae_repermulize_lm_noES.csv")
+permul_rlm_noES_rt=read_csv("~/Desktop/phyloz_debug/runtime/0126/runtime_Flavobacteriaceae_repermulize_rlm_noES.csv")
 rbrt_mm_rt=read_csv("~/Desktop/phyloz_debug/runtime/0126/runtime_Flavobacteriaceae_robrt_mm.csv")
 rbrt_m_rt=read_csv("~/Desktop/phyloz_debug/runtime/0126/runtime_Flavobacteriaceae_robrt_m.csv")  
 
-
 #combine all _rt.csv into a list:
-models_rt=list(poms_rt, phylolm_me_rt, phylolm_rt, permul_lm_rt, permul_rlm_rt, rbrt_mm_rt, rbrt_m_rt)
+models_rt=list(poms_rt, phylolm_me_rt, phylolm_rt, permul_lm_rt, permul_rlm_rt, permul_lm_noES_rt, permul_rlm_noES_rt, rbrt_mm_rt, rbrt_m_rt)
 
 #put all runtime_df into 1 list - run the function on that list
-models_name=factor(c("POMS", "phylolm_ME", "phylolm", "Permul_lm", "Permul_rlm", "ROBRT_MM", "ROBRT_M"))
+models_name=factor(c("POMS", "phylolm_ME", "phylolm", "Permul_lm", "Permul_rlm","Permul_lm_noES","Permul_rlm_noES", "ROBRT_MM", "ROBRT_M"))
 
 #run ext_rt_df_func:
 method_cols <- c(
@@ -28,14 +27,14 @@ method_cols <- c(
   phylolm_ME = "#1067d3ff",
   Permul_rlm = "#076c94ff",
   Permul_lm = "#09b2cdff",
-  Permul_rlm_noES <- "#6e2142",
-  Permul_lm_noES   <- "#a03a61",
+  Permul_rlm_noES = "#6e2142",
+  Permul_lm_noES = "#a03a61",
   ROBRT_MM = "#e5583cff",
   ROBRT_M = "#b56e60",
   POMS = "#c6ae0dff"
 )
-ext_rt_df_func(model_rt_ls = models_rt,
+runtime_plot=ext_rt_df_func(model_rt_ls = models_rt,
                models = models_name,
                plot_type = "bar",
                method_color = method_cols)
-
+ggsave("~/Desktop/phyloz_debug/repermulize_out/runtime/runtime_compared.svg", runtime_plot, width = 8, height = 9,units = "in")
