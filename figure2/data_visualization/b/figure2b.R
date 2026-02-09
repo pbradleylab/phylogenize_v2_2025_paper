@@ -30,7 +30,7 @@ df <- raw %>%
   select(dataset, method, log10_pass_species)
 
 # Plot log10 species counts
-p0 <- ggplot(df, aes(dataset, log10_pass_species, fill = method)) +
+p2 <- ggplot(df, aes(dataset, log10_pass_species, fill = method)) +
   geom_boxplot(
     position = position_dodge(0.8),
     width = 0.5,
@@ -53,6 +53,15 @@ p0 <- ggplot(df, aes(dataset, log10_pass_species, fill = method)) +
   theme(
     legend.title = element_blank(),
     panel.grid.minor = element_blank()
-  )
+  ) + theme(
+    axis.title  = element_text(size = 16),
+    axis.text   = element_text(size = 14),
+    legend.title= element_text(size = 14),
+    legend.text = element_text(size = 12),
+    plot.title  = element_text(size = 18, face = "bold"),
+    plot.subtitle = element_text(size = 14),
+    strip.text  = element_text(size = 14)   # facet labels, if any
+  ) + 
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)
 
-saveRDS(p0, "figure2b_species_count_logcounts.rds")
+saveRDS(p2, "figure2b_species_count_logcounts.rds")
