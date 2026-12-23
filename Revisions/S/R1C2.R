@@ -141,5 +141,22 @@ for (dataset in datasets) {
         draw()
         dev.off()}}
 
+# One page with vertically stacked panels~
+for (ext in c("png", "pdf", "svg")) {
+    path <- file.path(out, paste0("combined-upset.", ext))
+    if (ext == "png") png(path, width=12, height=18, units="in", res=300)
+    if (ext == "pdf") pdf(path, width=12, height=18, useDingbats=FALSE)
+    if (ext == "svg") svg(path, width=12, height=18)
+    grid::grid.newpage()
+    grid::pushViewport(grid::viewport(layout=grid::grid.layout(3, 1)))
+    for (i in seq_along(datasets)) {
+        grid::pushViewport(grid::viewport(layout.pos.row=i, layout.pos.col=1))
+        draw_panel(panels[[datasets[[i]]]], label=letters[[i]])
+        grid::popViewport()
+    }
+    grid::popViewport()
+    dev.off()
+}
+                   
 write.csv(do.call(rbind, pairwise), file.path(out, "all-pairs-gene-dropout.csv"), row.names=FALSE, na="NA")
 write.csv(do.call(rbind, cnts), file.path(out, "set-sizes.csv"), row.names=FALSE)
